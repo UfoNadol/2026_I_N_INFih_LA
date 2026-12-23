@@ -25,3 +25,12 @@ class FlaskrTestCase(unittest.TestCase):
                          "  <msg>Hello World!</msg>\n"
                          "</greetings>",
                          rv.data.decode('utf-8'))
+
+    def test_name_from_argument(self):
+        rv = self.app.get('/?name=apolonia&output=json')
+        self.assertEqual('{ "imie":"apolonia", "msg":"Hello World!"}',
+                         rv.data.decode('utf-8'))
+
+    def test_default_name(self):
+        rv = self.app.get('/')
+        self.assertEqual("Michał Hello World!", rv.data.decode('utf-8'))
