@@ -49,8 +49,29 @@ o Continuous Integration, Continuous Delivery i Continuous Deployment.
   $ source .venv/Scripts/activate
   ```
 
-- Integracja z CircleCI:
+- Skrócone polecenia (Makefile):
 
   ```
-  # miejsce na twoje notatki
+  $ make deps          # instalacja pakietów
+  $ make lint          # sprawdzenie stylu kodu
+  $ make test          # testy
+  $ make run           # uruchomienie aplikacji
+  $ make test_smoke    # sprawdzenie, czy aplikacja odpowiada
+  $ make docker_build  # budowanie obrazu Dockera
+  $ make docker_run    # uruchomienie aplikacji w kontenerze
+  $ make docker_push   # wysłanie obrazu do Docker Huba
   ```
+
+- Przykładowe zapytania:
+
+  ```
+  $ curl "127.0.0.1:5000/outputs"
+  $ curl "127.0.0.1:5000/?output=json"
+  $ curl "127.0.0.1:5000/?output=xml"
+  $ curl "127.0.0.1:5000/?name=apolonia&output=json"
+  ```
+
+- Integracja z CircleCI:
+
+  Po każdym pushu na `master` CircleCI uruchamia testy i linter, buduje obraz
+  Dockera, wysyła go do Docker Huba i wdraża do Azure Container Apps.
