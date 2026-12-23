@@ -3,7 +3,7 @@
 Aplikacja Dydaktyczna wyświetlająca imię i wiadomość w różnych formatach dla zajęć
 o Continuous Integration, Continuous Delivery i Continuous Deployment.
 
-- W projekcie wykorzystamy virtual environment, dla utworzenia hermetycznego środowisko dla aplikacji:
+- W projekcie wykorzystujemy virtual environment, aby utworzyć hermetyczne środowisko dla aplikacji:
 
   ```
   # tworzymy hermetyczne środowisko dla bibliotek aplikacji:
@@ -18,9 +18,9 @@ o Continuous Integration, Continuous Delivery i Continuous Deployment.
   $ pip list
   ```
 
-  Sprawdź: [tutorial venv](https://docs.python.org/3/tutorial/venv.html) oraz [biblioteki flask](http://flask.pocoo.org).
+  Sprawdź: [tutorial venv](https://docs.python.org/3/tutorial/venv.html) oraz [biblioteki flask](https://flask.palletsprojects.com).
 
-- Uruchamianie applikacji:
+- Uruchamianie aplikacji:
 
   ```
   # jako zwykły program
@@ -30,14 +30,14 @@ o Continuous Integration, Continuous Delivery i Continuous Deployment.
   $ PYTHONPATH=. FLASK_APP=hello_world flask run
   ```
 
-- Uruchamianie testów (see: http://doc.pytest.org/en/latest/capture.html):
+- Uruchamianie testów (zobacz: https://docs.pytest.org/en/latest/capture.html):
 
   ```
   $ PYTHONPATH=. py.test
   $ PYTHONPATH=. py.test --verbose -s
   ```
 
-- Kontynuując pracę z projektem, aktywowanie hermetycznego środowiska dla aplikacji py:
+- Wyłączanie i ponowne włączanie środowiska wirtualnego:
 
   ```
   # deaktywacja
@@ -45,11 +45,11 @@ o Continuous Integration, Continuous Delivery i Continuous Deployment.
   ```
 
   ```
-  # aktywacja 
-  $ source .venv/Source/activate
+  # aktywacja
+  $ source .venv/Scripts/activate
   ```
 
-- Integracja z TravisCI:
+- Integracja z CircleCI:
 
   ```
   # miejsce na twoje notatki
