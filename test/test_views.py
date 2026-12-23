@@ -15,5 +15,5 @@ class FlaskrTestCase(unittest.TestCase):
 
     def test_msg_with_output(self):
         rv = self.app.get('/?output=json')
-        self.assertEqual('{ "imie":"Michał", "mgs":Hello World!"}',
+        self.assertEqual('{ "imie":"Michał", "msg":"Hello World!"}',
                          rv.data.decode('utf-8'))
